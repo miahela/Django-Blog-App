@@ -10,21 +10,6 @@ from django.views.generic import (
 )
 from .models import Post
 
-# posts = [
-#     {
-#         'author': 'Mihaela',
-#         'title' : 'Blog Post 1',
-#         'content': "First post content blabalbalabal",
-#         'date_posted': 'August 27, 2022'
-#     },
-#     {
-#         'author': 'Drug',
-#         'title' : 'Blog Post 2',
-#         'content': "2nd post content blabalbalabal",
-#         'date_posted': 'August 27, 2022'
-#     }
-# ]
-
 def home(request):
     context = {
         'posts': Post.objects.all()
