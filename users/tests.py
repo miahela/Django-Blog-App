@@ -22,6 +22,14 @@ class AccountTests(TestCase):
         user.refresh_from_db()
         self.assertEqual((user.username, user.email), ('renamed', 'new@example.com'))
 
+    def test_rejected_username_is_not_shown_as_the_current_one(self):
+        User.objects.create_user('taken', password='test-pass-123')
+        self.client.force_login(User.objects.create_user('demo', 'demo@example.com', 'test-pass-123'))
+        response = self.client.post(reverse('profile'), {'username': 'taken', 'email': 'new@example.com'})
+        self.assertContains(response, 'A user with that username already exists.')
+        self.assertEqual(response.context['user'].username, 'demo')
+        self.assertEqual(response.context['u_form']['username'].value(), 'taken')
+
     def test_logout_button_posts_and_logs_out(self):
         self.client.force_login(User.objects.create_user('demo', password='test-pass-123'))
         logout_url = reverse('logout')

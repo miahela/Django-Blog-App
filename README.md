@@ -4,7 +4,9 @@ A small multi-user blog built with Django. People can register, log in, and writ
 
 I built it as a learning project to get hands-on with Django's class-based views, the built-in auth system, signals and form handling.
 
-<!-- Add docs/screenshot.png and link it here: ![Home page](docs/screenshot.png) -->
+It follows Corey Schafer's [Django blog tutorial](https://github.com/CoreyMSchafer/code_snippets/tree/master/Django_Blog).
+
+![Home page with demo posts](docs/screenshot.png)
 
 ## Features
 
